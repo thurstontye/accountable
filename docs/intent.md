@@ -16,7 +16,7 @@ Accountable is a business management system: a sales CRM that will grow into a f
 - **Deals**: the potential sales, with each one's stage, value and close date. Open one to see its details and its timeline. A deal still open after its expected close date stands out, in the table and on its pipeline card.
 - **Pipeline**: the deals as cards on a board, one column per stage. Drag a card to another column to change the deal's stage, or within a column to change its place; a card can be dropped anywhere in a column, and it stays where it was dropped. A new deal can be added straight into a column, at that stage. The board shows the total value and expected revenue of the deals still open, each column shows its own, and the figures change as soon as a card moves.
 
-Every table has a search box, columns you can sort by clicking their headings, a way to add a new record, and edit and delete on each row. That's how we add a new deal, a new lead or a new customer. Deleting asks first, and says what will happen to the records linked to the one being deleted.
+Every table has a search box, columns you can sort by clicking their headings, a way to add a new record, and edit and delete on each row. That's how we add a new deal, a new lead or a new customer. Deleting asks first and shows the records linked to the one being deleted. Organization deletion requires a separate confirmation before it deletes linked deals and their activities; linked contacts are kept without an organization. Contact deletion reassigns or detaches linked deals and activities; deal deletion reassigns or detaches linked activities.
 
 From any contact or deal you can log an activity (a note, call or email) and give it a follow-up date. A follow-up shows on the dashboard as a task until it's marked done. Activities can be edited and deleted too. When a deal moves to another stage, including Won or Lost, an entry such as "Moved from Proposal to Negotiation" appears in its timeline and in the dashboard's recent activity by itself.
 
@@ -24,12 +24,12 @@ From any contact or deal you can log an activity (a note, call or email) and giv
 
 - **Organization**: a company we do business with. Name, website, industry and notes. An organization has many contacts and many deals.
 - **Contact**: a person we deal with. Name, email, phone, job title, the organization they belong to, and a status (lead, qualified or customer). A lead is a contact with the lead status, so there's no separate list of leads.
-- **Deal**: a potential sale. Name, the organization and the main contact it is with, its stage (New, Qualified, Proposal, Negotiation, Won or Lost), its value in US dollars, its probability of close, and its expected or actual close date. Each stage has a usual probability of close, and a deal takes its new stage's probability when it moves; a probability set by hand is kept until the stage changes. The usual probabilities are New 10%, Qualified 30%, Proposal 50%, Negotiation 70%, Won 100% and Lost 0%.
+- **Deal**: a potential sale. Name, the organization and the main contact it is with, its stage (New, Qualified, Proposal, Negotiation, Won or Lost), its value in US dollars, its probability of close, and separate expected and actual close dates. Organization is required; the main contact is optional. Deal value is zero or greater. When a deal is Won or Lost, its actual close date is required. Each stage has a usual probability of close, and a deal takes its new stage's probability when it moves; a probability set by hand is kept until the stage changes. The usual probabilities are New 10%, Qualified 30%, Proposal 50%, Negotiation 70%, Won 100% and Lost 0%. The exact probability editing control and validation are decided during design.
 - **Activity**: something that happened, or needs to happen, with a contact or deal. Type (note, call or email), the contact or deal it relates to, a description and when it happened, and optionally a follow-up date and whether it's done. For the MVP, both the contact and deal relations are optional and may be selected independently.
 
 ### Sample data
 
-Accountable comes with realistic sample data, so every screen looks alive the first time it starts: organizations across several industries, contacts at every status, deals at every stage (including deals won and lost over the past months, deals expected to close in the months ahead and a few running late), and activities with some follow-ups due soon and some overdue.
+Accountable comes with realistic sample data, so every screen looks alive the first time it starts: a small demo with about 10 organizations, 20 contacts and 20 deals across several industries and statuses, deals at every stage (including deals won and lost over the past months, deals expected to close in the months ahead and a few running late), and activities with some follow-ups due soon and some overdue.
 
 ### Look and feel
 
@@ -46,21 +46,22 @@ The look follows Accountable's brand guidelines, which take priority over any ge
 - It runs locally with one documented command that works on Mac, Linux and Windows, and needs no internet connection to use.
 - Every change is kept: it's still there after a browser refresh, and every time the app starts it shows every change made before.
 - One documented command resets the data to the sample data, to start again from scratch.
-- Deleting an organization, contact or deal is blocked if it has linked records, because linked records must not be silently lost. The UI explains the blocking dependencies and asks the user to remove or reassign them first.
+- Deleting an organization, contact or deal asks for confirmation and shows linked records. Organization deletion keeps linked contacts unlinked and, only after separate confirmation, deletes linked deals and their activities. Contact deletion reassigns or detaches linked deals and activities. Deal deletion reassigns or detaches linked activities. Linked records must never be silently deleted or left broken.
 - Data is owned by the single local user for the MVP. Multi-person sharing and the ability to record who performed each action are future work.
 - Not in the MVP: sign-in, user accounts or several users; a dark mode or a layout for phones; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the dashboard; tags or custom fields; changing the pipeline stages; importing or exporting data.
+- For normal MVP use, support Chrome, Edge and Safari on laptop or desktop. The exact browser test coverage and responsive fallbacks are decided during design and testing.
 
 ## Success criteria
 
 1. Someone non-technical can start Accountable with the one documented command, open it in a browser and land on the dashboard, with sample data on every screen.
-2. Organizations, contacts (leads, qualified contacts and customers) and deals can each be added, found by searching, sorted, edited and deleted from their tables, and every change is still there after a refresh and after a restart. Deleting asks first. The reset command brings back the sample data.
+2. Organizations, contacts (leads, qualified contacts and customers) and deals can each be added, found by searching, sorted, edited and deleted from their tables, and every change is still there after a refresh and after a restart. Deleting asks first and blocks silent deletion; organization deletion keeps linked contacts unlinked and separately confirms deletion of linked deals and activities, while contact and deal deletion require required linked records to be reassigned or detached. The reset command brings back the sample data.
 3. Contacts can be filtered by status, and each record's page shows the records it's linked to.
 4. Dragging a deal to another column on the pipeline changes its stage and its probability of close, and the deals list shows both. A card dropped anywhere in a column, including higher or lower in its own column, stays there after a refresh. The board's and the columns' totals and expected revenue change as soon as the card moves. A deal added in a column starts at that stage, and late deals stand out.
    Stage moves use these probabilities by default: New 10%, Qualified 30%, Proposal 50%, Negotiation 70%, Won 100%, Lost 0%. A hand-set probability remains in force until the stage changes. A deal is late when it is still open and its close date has passed; it becomes late only after the close date, not on the close date itself.
-5. An activity or follow-up logged on a contact or deal appears in its timeline, newest first, and so does an entry for each change of stage. Follow-ups show on the dashboard as upcoming or overdue until they're marked done.
+5. An activity or follow-up logged on a contact or deal appears in its timeline, newest first, and so does an entry for each change of stage. Follow-ups show on the dashboard as upcoming or overdue until they're marked done. Completing a follow-up removes it from the open task list and records a completion timestamp.
 6. The dashboard's figures match the data, and they reflect a deal marked won or a new follow-up.
 7. Every screen is sharp, modern and professional, and follows the brand. The dashboard is visually stunning, with a line chart, a bar chart and a visual of the pipeline.
-8. Before it's called done, someone has used it end to end in a real browser, the way a salesperson would: every section and every action above, each screen checked by eye, with no errors in the browser's console. Passing tests is necessary, but it isn't enough.
+8. Before it's called done, someone has used it end to end in a real browser, the way a salesperson would: every section and every action above, each screen checked by eye, with no errors during normal end-to-end journeys. Passing tests is necessary, but it isn't enough. Completion is equally weighted across reliable CRM workflow, visual polish and durable persistence.
 
 ## Open questions
 - None remain for the MVP intent. Sign-in, several people sharing the same data, recording who did what, and making the app available beyond the computer it runs on are future work.
