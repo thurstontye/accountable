@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accountable - Mobile pipeline</title>
+  <style>
+    :root{--ink:#073B4C;--muted:#657A80;--page:#F0F4F5;--sea:#06D6A0;--gold:#FFC145;--coral:#F78C6B;--blue:#118AB2;--red:#EF476F}
+    *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:14px Arial,sans-serif}.top{height:58px;background:#fff;display:flex;align-items:center;padding:0 15px;gap:8px}.brand{font-size:18px;font-weight:800;margin-right:auto;white-space:nowrap}.brand i{display:inline-block;width:25px;height:25px;border-radius:50%;background:var(--ink);vertical-align:middle;margin-right:7px;position:relative}.brand i:after{content:"";position:absolute;right:-2px;top:3px;width:7px;height:7px;border-radius:50%;background:var(--sea)}button{border:0;border-radius:999px;background:#EDF2F3;color:var(--ink);padding:9px 11px;font-size:12px}.primary,.add{background:var(--sea);font-weight:700}
+    main{padding:17px 14px 78px}.head{display:flex;align-items:center;margin-bottom:12px}.head h1{font:30px Georgia,serif;margin:0}.head p{font-size:11px;color:var(--muted);margin:5px 0 0}.add{margin-left:auto;padding:9px 12px;border:0;border-radius:999px;color:var(--ink)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}.metric,.board{background:#fff;border-radius:14px}.metric{padding:11px 12px}.metric label{font-size:10px;color:#71858A}.metric strong{display:block;font-size:18px;margin:4px 0 2px}.metric small{font-size:9px;color:#71858A}
+    .stage-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}.stage-tabs button{white-space:nowrap;border:0;border-radius:999px;padding:9px 12px;background:#fff;color:var(--ink);font-size:11px}.stage-tabs .selected{background:var(--ink);color:#fff}.board{padding:14px}.board-head{display:flex;justify-content:space-between;align-items:start;padding:0 0 12px;border-bottom:1px solid #EDF2F2}.board-head h2{font-size:15px;margin:0}.board-head p{font-size:10px;color:var(--muted);margin:5px 0 0}.board-head strong{font-size:13px;text-align:right}.deal{background:#F7F9F9;border-radius:12px;padding:12px;margin-top:9px}.deal-top{display:flex;justify-content:space-between;gap:8px}.deal h3{font-size:13px;margin:0}.more{font-size:17px;color:#72858A;line-height:14px}.deal small{display:block;color:#70858A;font-size:10px;margin-top:5px}.deal .value{color:var(--ink);font-weight:700;font-size:12px}.deal .late{color:var(--red);font-weight:700}.add-deal{display:block;width:100%;margin-top:10px;padding:12px;border:1px dashed #AABBC0;border-radius:11px;background:transparent;color:#60777D;text-align:center;font-size:12px}
+    .hint{font-size:10px;color:var(--muted);line-height:1.45;margin:10px 2px}.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:58px;background:#fff;display:grid;grid-template-columns:repeat(5,1fr);box-shadow:0 -4px 16px #073b4c12}.bottom-nav a{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#60777D;font-size:9px}.bottom-nav .active{color:var(--ink);font-weight:700}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="brand"><i></i>Accountable</div><button>Search</button><button class="primary">+ Deal</button></header>
+  <main>
+    <div class="head"><div><h1>Pipeline</h1><p>Move deals through each stage</p></div><button class="add">+ New deal</button></div>
+    <section class="metrics"><article class="metric"><label>Open value</label><strong>$1.84M</strong><small>14 open deals</small></article><article class="metric"><label>Expected revenue</label><strong>$742K</strong><small>Value × probability</small></article></section>
+    <div class="stage-tabs" aria-label="Pipeline stages"><button class="selected">New · 5</button><button>Qualified · 4</button><button>Proposal · 3</button><button>Negotiation · 2</button><button>Won · 8</button><button>Lost · 4</button></div>
+    <section class="board"><header class="board-head"><div><h2>New</h2><p>5 deals · drag to reorder on desktop</p></div><strong>$510K<br><small>$51K expected</small></strong></header>
+      <article class="deal"><div class="deal-top"><h3>Atlas onboarding</h3><span class="more">•••</span></div><small>Atlas Systems</small><small class="value">$84,000 · 10%</small><small>Expected close · 20 Jan 2027</small></article>
+      <article class="deal"><div class="deal-top"><h3>Red Oak expansion</h3><span class="more">•••</span></div><small>Red Oak Foods</small><small class="value">$125,000 · 10%</small><small class="late">Late · 4 days</small></article>
+      <article class="deal"><div class="deal-top"><h3>Harbor support</h3><span class="more">•••</span></div><small>Harbor Group</small><small class="value">$72,000 · 10%</small><small>Expected close · 12 Feb 2027</small></article>
+      <button class="add-deal">+ Add deal to New</button>
+    </section>
+    <p class="hint">Choose a stage above to view its deals. Won and Lost include closed deals. Open value and expected revenue always summarize New through Negotiation.</p>
+  </main>
+  <nav class="bottom-nav"><a>Dashboard</a><a>Organizations</a><a>Contacts</a><a>Deals</a><a class="active">Pipeline</a></nav>
+</body>
+</html>

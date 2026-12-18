@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accountable - Focus meets Open Air dashboard</title>
+  <style>
+    :root{--ink:#073B4C;--muted:#657A80;--page:#F0F4F5;--sea:#06D6A0;--sea-ink:#087A63;--gold:#FFC145;--coral:#F78C6B;--blue:#118AB2;--red:#EF476F;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font-family:Arial,sans-serif}
+    .top{height:68px;background:var(--white);display:flex;align-items:center;padding:0 34px}
+    .brand{font-size:21px;font-weight:800;white-space:nowrap}.brand i{display:inline-block;width:28px;height:28px;border-radius:50%;background:var(--ink);vertical-align:middle;margin-right:9px;position:relative}.brand i:after{content:"";position:absolute;right:-2px;top:3px;width:8px;height:8px;border-radius:50%;background:var(--sea)}
+    nav{display:flex;gap:4px;margin-left:42px}nav a{padding:10px 13px;border-radius:999px;font-size:14px;color:inherit;text-decoration:none;white-space:nowrap}nav .active{background:var(--ink);color:var(--white)}
+    .top-actions{margin-left:auto;display:flex;gap:8px}.top-actions button,.period{border:0;border-radius:999px;padding:11px 15px;background:#EDF2F3;color:var(--ink)}.top-actions .primary{background:var(--sea);font-weight:700}
+    main{padding:22px 34px 30px}.head{display:flex;align-items:center;margin-bottom:15px}.head h1{font:40px Georgia,serif;margin:0}.head p{margin:7px 0 0;color:var(--muted)}.period{margin-left:auto;background:var(--white)}
+    .support-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.kpi,.panel,.revenue{background:var(--white);border-radius:17px}.kpi{padding:13px 16px}.kpi label{font-size:12px;color:#71858A}.kpi strong{display:block;font-size:22px;margin:5px 0 2px}.kpi small{font-size:11px;color:#71858A}
+    .primary-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:12px;margin-bottom:12px;align-items:start}.revenue{padding:18px 20px 10px;min-height:284px;position:relative;overflow:hidden}.revenue-head{display:flex;justify-content:space-between;align-items:start}.revenue h2,.panel h2{font-size:15px;margin:0}.revenue .amount{font-size:46px;font-weight:750;letter-spacing:-1.5px;margin:4px 0 0}.revenue .amount small{font-size:14px;letter-spacing:0;color:var(--sea-ink);font-weight:700;margin-left:8px}.revenue .compare{font-size:12px;color:var(--muted);margin-top:3px}.revenue .chart{height:153px;margin-top:3px}.chart svg{width:100%;height:100%;display:block}
+    .won-count{padding:14px 16px;border-radius:13px;background:#F2F7F6;text-align:right}.won-count b{display:block;font-size:22px}.won-count small{font-size:11px;color:var(--muted)}
+    .side-stack{display:flex;flex-direction:column;gap:12px}.panel{padding:16px}.bars{height:204px}.legend{display:flex;gap:13px;font-size:11px;color:var(--muted);margin:7px 0 0}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.legend .won{background:var(--sea-ink)}.legend .lost{background:var(--red)}
+    .lower-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:12px}.funnel-panel{padding:16px 18px}.funnel-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.funnel-top h2{margin:0}.funnel-top small{color:var(--muted);font-size:11px}.funnel{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0 0}
+    .funnel-stage{height:39px;min-width:40%;display:flex;align-items:center;justify-content:space-between;padding:0 14px;clip-path:polygon(0 0,100% 0,98% 100%,2% 100%);color:var(--ink)}
+    .funnel-stage:nth-child(1){width:100%;background:var(--sea)}.funnel-stage:nth-child(2){width:80%;background:var(--gold)}.funnel-stage:nth-child(3){width:60%;background:var(--coral)}.funnel-stage:nth-child(4){width:40%;background:#82D5D0}
+    .funnel-stage b{font-size:12px}.funnel-stage span{font-size:11px;font-weight:700;text-align:right}.funnel-stage small{display:block;font-size:10px;font-weight:400}
+    .attention{display:grid;grid-template-columns:1fr 1fr;gap:12px}.activity-list,.follow-list{padding:15px 16px}.activity{padding:8px 0;border-bottom:1px solid #EEF2F2;display:flex;gap:8px;font-size:11px}.activity i{width:7px;height:7px;border-radius:50%;background:var(--blue);margin-top:4px;flex:none}.activity small{display:block;color:#7B8C90;margin-top:3px}.follow{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #EEF2F2;font-size:11px}.check{width:15px;height:15px;border:1.5px solid #A9B9BD;border-radius:4px;flex:none}.follow small{display:block;color:#71858A;margin-top:3px}.follow .overdue{color:var(--red);font-weight:700}
+    @media(max-width:1100px){nav{margin-left:18px}nav a{padding:9px 8px}.primary-grid,.lower-grid{grid-template-columns:1fr}.side-stack{display:grid;grid-template-columns:1fr 1fr}.support-kpis{grid-template-columns:repeat(3,1fr)}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><i></i>Accountable</div>
+    <nav><a class="active" href="d-focus-open-air.html">Dashboard</a><a>Organizations</a><a>Contacts</a><a>Deals</a><a href="d-focus-open-air-pipeline.html">Pipeline</a></nav>
+    <div class="top-actions"><button>Search</button><button class="primary">+ Add deal</button></div>
+  </header>
+  <main>
+    <div class="head"><div><h1>Sales overview</h1><p>Year to date · 18 December 2026</p></div><button class="period">Year to date⌄</button></div>
+    <section class="support-kpis">
+      <article class="kpi"><label>Open pipeline</label><strong>$1.84M</strong><small>14 deals · 3 late</small></article>
+      <article class="kpi"><label>Expected revenue</label><strong>$742K</strong><small>Value × probability of close</small></article>
+      <article class="kpi"><label>Open follow-ups</label><strong>7</strong><small>3 overdue · 2 due today</small></article>
+    </section>
+    <section class="primary-grid">
+      <article class="revenue">
+        <div class="revenue-head">
+          <div><h2>Revenue won</h2><div class="amount">$386K<small>+18%</small></div><div class="compare">8 deals closed · compared with last year</div></div>
+          <div class="won-count"><b>8</b><small>deals won</small></div>
+        </div>
+        <div class="chart"><svg viewBox="0 0 760 170" preserveAspectRatio="none" aria-label="Revenue won by month">
+          <g stroke="#E8EEEE" stroke-width="1"><path d="M32 20H748M32 60H748M32 100H748M32 140H748"/></g>
+          <g fill="#72858A" font-size="10"><text x="0" y="23">$400K</text><text x="0" y="63">$300K</text><text x="0" y="103">$200K</text><text x="0" y="143">$100K</text></g>
+          <path d="M32 139 C75 132 93 118 130 124 S185 100 220 107 S278 76 320 88 S372 62 415 72 S474 45 515 55 S575 37 612 43 S674 21 748 27 L748 153 L32 153Z" fill="#06D6A0" opacity=".14"/>
+          <path d="M32 139 C75 132 93 118 130 124 S185 100 220 107 S278 76 320 88 S372 62 415 72 S474 45 515 55 S575 37 612 43 S674 21 748 27" fill="none" stroke="#087A63" stroke-width="4"/>
+          <g fill="#073B4C" font-size="10"><text x="32" y="167">Jan</text><text x="155" y="167">Mar</text><text x="279" y="167">May</text><text x="403" y="167">Jul</text><text x="527" y="167">Sep</text><text x="681" y="167">Nov</text></g>
+        </svg></div>
+      </article>
+      <div class="side-stack">
+        <article class="panel"><h2>Deals won and lost</h2><div class="bars"><svg viewBox="0 0 360 200" aria-label="Won and lost deal counts by month">
+          <g stroke="#E8EEEE"><path d="M28 25H350M28 70H350M28 115H350M28 160H350"/></g>
+          <g fill="#087A63"><rect x="48" y="120" width="18" height="40" rx="4"/><rect x="96" y="95" width="18" height="65" rx="4"/><rect x="144" y="132" width="18" height="28" rx="4"/><rect x="192" y="80" width="18" height="80" rx="4"/><rect x="240" y="55" width="18" height="105" rx="4"/><rect x="288" y="68" width="18" height="92" rx="4"/></g>
+          <g fill="#EF476F"><rect x="69" y="142" width="10" height="18" rx="3"/><rect x="117" y="135" width="10" height="25" rx="3"/><rect x="165" y="145" width="10" height="15" rx="3"/><rect x="213" y="132" width="10" height="28" rx="3"/><rect x="261" y="140" width="10" height="20" rx="3"/><rect x="309" y="146" width="10" height="14" rx="3"/></g>
+          <g fill="#71858A" font-size="9"><text x="44" y="180">Jan</text><text x="92" y="180">Mar</text><text x="140" y="180">May</text><text x="188" y="180">Jul</text><text x="236" y="180">Sep</text><text x="284" y="180">Nov</text></g>
+        </svg></div><div class="legend"><span><i class="won"></i>Won</span><span><i class="lost"></i>Lost</span></div></article>
+      </div>
+    </section>
+    <section class="lower-grid">
+      <article class="panel funnel-panel">
+        <div class="funnel-top"><h2>Open pipeline by stage</h2><small>Funnel width shows deal count</small></div>
+        <div class="funnel">
+          <div class="funnel-stage"><b>New</b><span>$510K<small>5 deals · $51K expected</small></span></div>
+          <div class="funnel-stage"><b>Qualified</b><span>$420K<small>4 deals · $126K expected</small></span></div>
+          <div class="funnel-stage"><b>Proposal</b><span>$610K<small>3 deals · $305K expected</small></span></div>
+          <div class="funnel-stage"><b>Negotiation</b><span>$300K<small>2 deals · $210K expected</small></span></div>
+        </div>
+      </article>
+      <div class="side-stack"><article class="panel follow-list"><h2>Follow-ups</h2><div class="follow"><i class="check"></i><div>Northwind renewal<small class="overdue">3 days overdue</small></div></div><div class="follow"><i class="check"></i><div>Send Atlas proposal<small class="overdue">Due today</small></div></div><div class="follow"><i class="check"></i><div>Call Red Oak Foods<small>Due 21 December</small></div></div></article><article class="panel activity-list"><h2>Latest activity</h2><div class="activity"><i></i><div>Northwind moved to Negotiation<small>Today, 10:42</small></div></div><div class="activity"><i></i><div>Email sent to Suki Tan<small>Yesterday, 16:10</small></div></div></article></div>
+    </section>
+  </main>
+</body>
+</html>

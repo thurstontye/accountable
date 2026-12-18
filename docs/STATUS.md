@@ -4,3 +4,7 @@
 - [2026-12-17T23:53:05Z] : The MVP requirements and design are documented in docs/spec.md.
 - [2026-12-17T23:59:28Z] : The spec concerns were interviewed and resolved, including organization cascade deletion, dashboard periods, search fields, browser coverage and local fonts.
 - [2026-12-18T00:11:28Z] : docs/spec.md now includes the intended repository structure, API endpoints and screen wireframes.
+- [2026-12-18T00:20:07Z] : Created three MVP dashboard and pipeline mockups in docs/mockups with matching 1440 x 900 Playwright screenshots.
+- [2026-12-18T00:30:38Z] : Split each concept into a linked dashboard and pipeline HTML page, with matching Playwright previews.
+- [2026-12-18T00:37:29Z] : Added a fourth hybrid dashboard and pipeline mockup; the dashboard emphasizes revenue won and visualizes the open pipeline as a funnel.
+- [2026-12-18T00:41:24Z] : Kept only the fourth mockup concept and added dark-mode and mobile-friendly dashboard/pipeline variations with Playwright previews.
