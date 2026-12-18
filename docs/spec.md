@@ -537,6 +537,17 @@ Each card shows name, organization, value, probability, close date and a Late ba
 - Pipeline columns may scroll sideways below 1280px, with the page itself never sideways-scrolling.
 - The dashboard stacks panels vertically on narrower laptop widths and keeps chart labels readable.
 
+### 5.13 Chosen MVP mockups
+
+The implementation follows the selected Accountable MVP mockup set in `docs/mockups/`:
+
+- `accountable-mvp.html` and `accountable-mvp-pipeline.html` are the chosen desktop dashboard and pipeline views.
+- `accountable-mvp-dark.html` and `accountable-mvp-dark-pipeline.html` are the dark-mode references.
+- `accountable-mvp-mobile.html` and `accountable-mvp-mobile-pipeline.html` are the mobile/narrow responsive references.
+- Each HTML view has a matching Playwright screenshot with the same basename and a `.png` extension.
+
+The dashboard mockup emphasizes revenue won and presents open pipeline stages as a funnel. The pipeline mockup shows the same data in six draggable stage columns. The wireframes in 5.12 remain the structural source of truth, while the linked chosen mockups define the final layout and visual hierarchy.
+
 ## 5A. API endpoints
 
 All endpoints are JSON under `/api`. Mutations return the affected record or an explicit success object. Validation and not-found responses use FastAPI JSON error bodies with a stable `detail` field.

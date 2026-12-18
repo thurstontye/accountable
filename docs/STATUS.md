@@ -8,3 +8,4 @@
 - [2026-12-18T00:30:38Z] : Split each concept into a linked dashboard and pipeline HTML page, with matching Playwright previews.
 - [2026-12-18T00:37:29Z] : Added a fourth hybrid dashboard and pipeline mockup; the dashboard emphasizes revenue won and visualizes the open pipeline as a funnel.
 - [2026-12-18T00:41:24Z] : Kept only the fourth mockup concept and added dark-mode and mobile-friendly dashboard/pipeline variations with Playwright previews.
+- [2026-12-18T19:38:56Z]: Renamed the selected MVP mockups to the accountable-mvp naming scheme and updated docs/spec.md with references to all chosen desktop, dark, and mobile views.
