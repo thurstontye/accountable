@@ -21,7 +21,7 @@ _If you're looking at this in VS Code or Cursor, right-click `README.md` in the 
 ## Key links
 
 - The slides for every day and the two PDF handouts: [my Google Drive folder](https://drive.google.com/drive/folders/1ar40RuSIJxJC5CJavHsEDE8CECqEZrC1?usp=sharing)
-- My curriculum of courses on Udemy: [edwarddonner.com/curriculum](https://edwarddonner.com/curriculum)
+- All my courses on Udemy: [edwarddonner.com/courses](https://edwarddonner.com/courses/)
 - My digital avatar, which answers common questions about my courses: [edwarddonner.com/avatar](https://edwarddonner.com/avatar)
 
 And in case you haven't heard it from me enough, I'd be delighted if you'd consider connecting or following on [LinkedIn](https://www.linkedin.com/in/eddonner/) or subscribing on [YouTube](https://youtube.com/@edward.donner).
@@ -74,6 +74,14 @@ git checkout --no-track -B main origin/week1day2-end
 ```
 
 Each day's instructions give these commands with a branch name for that day.
+
+If `data/accountable.db` is from your own build, rename it before you run my version. The database isn't in git and stays in place when you switch branches. My version can then fail with an error such as "no such table" or "Can't locate revision". Stop the app, then run this command. If you already have an `accountable-mine.db`, choose another name.
+
+```bash
+mv data/accountable.db data/accountable-mine.db
+```
+
+My version makes a new database the next time you run it. To go back to your own build, rename my database and give yours its original name again.
 
 ## Share your work
 
