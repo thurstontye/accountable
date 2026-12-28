@@ -1,5 +1,6 @@
 # Updates
 
+- [2026-12-28T11:21:39Z]: Clarified the planned backend boundaries: CRM domain modules, development-only seed tooling and sample data, and isolated backend tests.
 - [2026-12-17T23:53:00Z]: The MVP intent has been reviewed and re-interviewed with the product owner.
 - [2026-12-17T23:53:05Z] : The MVP requirements and design are documented in docs/spec.md.
 - [2026-12-17T23:59:28Z] : The spec concerns were interviewed and resolved, including organization cascade deletion, dashboard periods, search fields, browser coverage and local fonts.

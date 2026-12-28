@@ -50,32 +50,36 @@ accountable/
 ├── AGENTS.md
 ├── backend/
 │   ├── pyproject.toml           # backend-only package metadata, if needed
-│   └── accountable/
-│       ├── main.py              # FastAPI app and /api router registration
-│       ├── database.py          # SQLite engine, connections and migrations
-│       ├── seed.py              # sample-data creation and reset
-│       ├── organizations/
-│       │   ├── routes.py
-│       │   ├── schemas.py
-│       │   └── rules.py
-│       ├── contacts/
-│       │   ├── routes.py
-│       │   ├── schemas.py
-│       │   └── rules.py
-│       ├── deals/
-│       │   ├── routes.py
-│       │   ├── schemas.py
-│       │   └── rules.py
-│       ├── activities/
-│       │   ├── routes.py
-│       │   ├── schemas.py
-│       │   └── rules.py
-│       ├── pipeline/
-│       │   ├── routes.py
-│       │   └── rules.py
-│       └── dashboard/
-│           ├── routes.py
-│           └── rules.py
+│   ├── accountable/
+│   │   ├── main.py              # FastAPI app and /api router registration
+│   │   ├── database.py          # SQLite engine, connections and schema setup
+│   │   └── crm/                 # CRM domain; other business domains can be added beside it
+│   │       ├── organizations/
+│   │       │   ├── routes.py
+│   │       │   ├── schemas.py
+│   │       │   └── rules.py
+│   │       ├── contacts/
+│   │       │   ├── routes.py
+│   │       │   ├── schemas.py
+│   │       │   └── rules.py
+│   │       ├── deals/
+│   │       │   ├── routes.py
+│   │       │   ├── schemas.py
+│   │       │   └── rules.py
+│   │       ├── activities/
+│   │       │   ├── routes.py
+│   │       │   ├── schemas.py
+│   │       │   └── rules.py
+│   │       ├── pipeline/
+│   │       │   ├── routes.py
+│   │       │   └── rules.py
+│   │       └── dashboard/
+│   │           ├── routes.py
+│   │           └── rules.py
+│   ├── devtools/                # development-only tools; excluded from the runtime package
+│   │   ├── seed.py              # initialize an empty dev DB or explicitly reset it
+│   │   └── sample_data.py       # demo records, not application/domain data
+│   └── tests/                   # pytest tests; use isolated databases
 ├── frontend/
 │   ├── package.json
 │   ├── vite.config.ts
@@ -108,11 +112,13 @@ accountable/
 
 **STRUCT-2.** The frontend is a React/Vite npm workspace. Feature folders own their routes, screens, queries and mutations; `src/components/` contains only genuinely shared UI controls.
 
-**STRUCT-3.** The backend feature folders own their API schemas, routes and business rules. Shared code contains database setup, app startup and seed/migration support only.
+**STRUCT-3.** CRM code lives under `backend/accountable/crm/`; each feature folder owns its API schemas, routes and business rules. The runtime package contains app startup and database setup, not demo records or seed logic.
 
-**STRUCT-4.** SQLite stores runtime data outside source control, such as `data/accountable.db`. Test runs use separate databases and ports.
+**STRUCT-4.** Development seed tooling and sample records live under `backend/devtools/`, outside the `accountable` runtime package, and are not imported by the running API. The development launcher invokes the seed tool only to initialize a new or empty local database; `npm run seed` explicitly replaces the runtime database with sample data.
 
-**STRUCT-5.** No generic CRUD base classes or generic repository abstraction are required. Transactions and validation are implemented in the feature that owns the rule.
+**STRUCT-5.** SQLite stores runtime data outside source control, such as `data/accountable.db`. Test runs use separate databases and ports.
+
+**STRUCT-6.** Backend tests live under `backend/tests/` and use isolated databases. No generic CRUD base classes or generic repository abstraction are required; transactions and validation are implemented in the feature that owns the rule.
 
 ## 2. Data model
 

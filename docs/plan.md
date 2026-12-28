@@ -7,27 +7,30 @@ The implementation should add or change the following areas:
   - `pyproject.toml`
   - `uv.lock`
   - `.gitignore`
-- Backend foundation and seed data:
+- Backend runtime and development tooling:
   - `backend/accountable/main.py`
   - `backend/accountable/database.py`
-  - `backend/accountable/seed.py`
-- Backend feature modules:
-  - `backend/accountable/organizations/routes.py`
-  - `backend/accountable/organizations/schemas.py`
-  - `backend/accountable/organizations/rules.py`
-  - `backend/accountable/contacts/routes.py`
-  - `backend/accountable/contacts/schemas.py`
-  - `backend/accountable/contacts/rules.py`
-  - `backend/accountable/deals/routes.py`
-  - `backend/accountable/deals/schemas.py`
-  - `backend/accountable/deals/rules.py`
-  - `backend/accountable/activities/routes.py`
-  - `backend/accountable/activities/schemas.py`
-  - `backend/accountable/activities/rules.py`
-  - `backend/accountable/pipeline/routes.py`
-  - `backend/accountable/pipeline/rules.py`
-  - `backend/accountable/dashboard/routes.py`
-  - `backend/accountable/dashboard/rules.py`
+  - `backend/devtools/seed.py` (development-only; not part of the runtime package)
+  - `backend/devtools/sample_data.py` (demo records kept out of application code)
+- Backend CRM feature modules:
+  - `backend/accountable/crm/organizations/routes.py`
+  - `backend/accountable/crm/organizations/schemas.py`
+  - `backend/accountable/crm/organizations/rules.py`
+  - `backend/accountable/crm/contacts/routes.py`
+  - `backend/accountable/crm/contacts/schemas.py`
+  - `backend/accountable/crm/contacts/rules.py`
+  - `backend/accountable/crm/deals/routes.py`
+  - `backend/accountable/crm/deals/schemas.py`
+  - `backend/accountable/crm/deals/rules.py`
+  - `backend/accountable/crm/activities/routes.py`
+  - `backend/accountable/crm/activities/schemas.py`
+  - `backend/accountable/crm/activities/rules.py`
+  - `backend/accountable/crm/pipeline/routes.py`
+  - `backend/accountable/crm/pipeline/rules.py`
+  - `backend/accountable/crm/dashboard/routes.py`
+  - `backend/accountable/crm/dashboard/rules.py`
+- Backend tests:
+  - `backend/tests/` (pytest modules grouped by feature; isolated test databases)
 - Frontend foundation and shared controls:
   - `frontend/package.json`
   - `frontend/vite.config.ts`
@@ -49,7 +52,7 @@ The implementation should add or change the following areas:
 - Test and run tooling:
   - `scripts/test-plan.mjs`
   - `e2e/tests/`
-  - Backend pytest test modules alongside or near each feature
+  - Backend pytest test modules under `backend/tests/`, grouped by feature
   - Frontend Vitest test modules alongside or near each feature
 - Documentation:
   - `docs/plan.md`
@@ -60,8 +63,8 @@ The implementation should add or change the following areas:
 ## Phase 1: Foundation and isolated test setup
 
 1. Create the root npm scripts and frontend workspace.
-2. Create the FastAPI, uv, SQLAlchemy Core, SQLite and seed-data foundations.
-3. Add startup migrations/seeding, the runtime database location, isolated test databases and separate test ports.
+2. Create the FastAPI, uv, SQLAlchemy Core and SQLite foundations, with CRM features under `backend/accountable/crm/`.
+3. Add database initialization and a development bootstrap that seeds only a new or empty runtime database; keep sample records and reset logic in `backend/devtools/`, outside the runtime package.
 4. Add the shared API client, frontend layout, navigation, route shell, brand styles and locally bundled fonts.
 5. Add an initial deterministic sample dataset covering all organizations, contacts, deals, stages, activities and follow-up states.
 6. Verify that `npm run dev` starts both applications and `npm run seed` replaces only the runtime database.
